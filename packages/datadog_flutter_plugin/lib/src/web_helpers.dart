@@ -2,6 +2,8 @@
 // This product includes software developed at Datadog (https://www.datadoghq.com/).
 // Copyright 2019-Present Datadog, Inc.
 
+import 'dart:js_interop';
+
 import 'package:flutter/foundation.dart';
 import 'package:js/js_util.dart' as jsutil;
 
@@ -33,11 +35,11 @@ dynamic valueToJs(Object? value, String parameterName) {
     return value;
   }
 
-  if (value is Map) {
+  if (value is Map<String, Object?>) {
     final jsMap = jsutil.newObject<Map<String, Object?>>();
     for (final item in value.entries) {
-      jsutil.setProperty(
-          jsMap, item.key, valueToJs(item.value, '$parameterName.${item.key}'));
+      jsutil.setProperty(jsMap, item.key.toJS,
+          valueToJs(item.value, '$parameterName.${item.key}'));
     }
     return jsMap;
   }
